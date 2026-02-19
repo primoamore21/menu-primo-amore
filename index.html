@@ -4,95 +4,95 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menu - Primo Amore</title>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
     <style>
-        body { font-family: sans-serif; text-align: center; background-color: #f8f9fa; margin: 0; padding: 20px; }
-        .header { background-color: #e67e22; color: white; padding: 20px; border-radius: 0 0 20px 20px; margin: -20px -20px 20px -20px; }
-        .categoria { background: #d35400; color: white; padding: 8px; margin-top: 15px; border-radius: 5px; font-weight: bold; text-transform: uppercase; }
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        body { font-family: Arial, sans-serif; background-color: #f8f9fa; margin: 0; padding: 20px; text-align: center; }
+        .header { background-color: #e67e22; color: white; padding: 20px; border-radius: 15px; margin-bottom: 20px; }
+        .categoria { background-color: #e67e22; color: white; padding: 10px; border-radius: 5px; margin-top: 30px; font-weight: bold; text-transform: uppercase; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
         button { 
-            padding: 12px 5px; font-size: 13px; border: none; border-radius: 8px; 
-            background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); cursor: pointer;
-            font-weight: bold; color: #2c3e50; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: white; border: 1px solid #ddd; padding: 15px; border-radius: 12px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); cursor: pointer; transition: 0.2s;
+            display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+            min-height: 140px;
         }
-        .prezzo { color: #e67e22; font-size: 12px; margin-top: 4px; }
-        button:active { background: #f1f1f1; transform: scale(0.95); }
+        button:active { transform: scale(0.95); background-color: #fef5ed; }
+        .nome { font-weight: bold; color: #2c3e50; font-size: 13px; text-transform: uppercase; }
+        .info { font-size: 10px; color: #7f8c8d; margin: 5px 0; line-height: 1.2; font-weight: normal; }
+        .prezzo { color: #e67e22; font-weight: bold; font-size: 14px; }
     </style>
 </head>
 <body>
 
     <div class="header">
-        <h1>🍔 PRIMO AMORE</h1>
+        <h1>PRIMO AMORE 🍔</h1>
         <p>Menu Completo 2025</p>
     </div>
 
-    <div class="categoria">🌭 HOT DOG</div>
+    <div class="categoria">🌭 Hot Dog</div>
     <div class="grid">
-        <button onclick="invia('Hot Dog Classico', '4.50')">Classico <span class="prezzo">€4,50</span></button>
-        <button onclick="invia('Hot Dog Cheese', '5.50')">Cheese <span class="prezzo">€5,50</span></button>
-        <button onclick="invia('Hot Dog Patatine', '5.50')">Con Patatine <span class="prezzo">€5,50</span></button>
-        <button onclick="invia('Hot Dog Speciale', '6.00')">Speciale <span class="prezzo">€6,00</span></button>
+        <button onclick="invia('Hot Dog Classico', '4.50')"><span class="nome">Classico</span><span class="info">Wurstel, salse</span><span class="prezzo">€4,50</span></button>
+        <button onclick="invia('Hot Dog Farcito', '5.00')"><span class="nome">Farcito</span><span class="info">Insalata, pomodoro, salse</span><span class="prezzo">€5,00</span></button>
+        <button onclick="invia('Cheese Hot Dog', '5.50')"><span class="nome">Cheese</span><span class="info">Formaggio, insalata, pomodoro</span><span class="prezzo">€5,50</span></button>
+        <button onclick="invia('Bacon Cheese Hot Dog', '6.50')"><span class="nome">Bacon Cheese</span><span class="info">Bacon, formaggio, insalata</span><span class="prezzo">€6,50</span></button>
     </div>
 
-    <div class="categoria">🍔 HAMBURGER (Carne 110g)</div>
+    <div class="categoria">🍔 Hamburger (110g)</div>
     <div class="grid">
-        <button onclick="invia('Cheeseburger 110g', '8.50')">Cheeseburger <span class="prezzo">€8,50</span></button>
-        <button onclick="invia('Egg Burger 110g', '8.50')">Egg Burger <span class="prezzo">€8,50</span></button>
-        <button onclick="invia('Bacon Burger 110g', '9.00')">Bacon Burger <span class="prezzo">€9,00</span></button>
-        <button onclick="invia('Bacon Cheese 110g', '9.00')">Bacon Cheese <span class="prezzo">€9,00</span></button>
-        <button onclick="invia('Champignon 110g', '9.00')">Champignon <span class="prezzo">€9,00</span></button>
-        <button onclick="invia('King Burger 110g', '10.50')">King Burger <span class="prezzo">€10,50</span></button>
-        <button onclick="invia('BOSS BURGER 110g', '13.50')">BOSS BURGER <span class="prezzo">€13,50</span></button>
+        <button onclick="invia('Cheese Burger 110g', '8.50')"><span class="nome">Cheese</span><span class="info">Formaggio, insalata, pomodoro</span><span class="prezzo">€8,50</span></button>
+        <button onclick="invia('Bacon Burger 110g', '8.50')"><span class="nome">Bacon Burger</span><span class="info">Bacon, insalata, pomodoro</span><span class="prezzo">€8,50</span></button>
+        <button onclick="invia('Egg Burger 110g', '8.50')"><span class="nome">Egg Burger</span><span class="info">Uovo, insalata, pomodoro</span><span class="prezzo">€8,50</span></button>
+        <button onclick="invia('Champignon Burger 110g', '9.00')"><span class="nome">Champignon</span><span class="info">Funghi, formaggio, insalata</span><span class="prezzo">€9,00</span></button>
+        <button onclick="invia('Bacon Cheese 110g', '9.00')"><span class="nome">Bacon Cheese</span><span class="info">Bacon, formaggio, insalata</span><span class="prezzo">€9,00</span></button>
+        <button onclick="invia('King Burger 110g', '10.50')"><span class="nome">King Burger</span><span class="info">Uova, formaggio, bacon</span><span class="prezzo">€10,50</span></button>
+        <button onclick="invia('Boss Burger 110g', '13.50')" style="grid-column: span 2; min-height: 100px;"><span class="nome">Boss Burger</span><span class="info">Doppio burger, bacon, uova, funghi</span><span class="prezzo">€13,50</span></button>
     </div>
 
-    <div class="categoria">🍔 HAMBURGER GRANDI (Carne 180g)</div>
+    <div class="categoria">🍔 Hamburger (180g)</div>
     <div class="grid">
-        <button onclick="invia('Cheeseburger 180g', '10.00')">Cheeseburger <span class="prezzo">€10,00</span></button>
-        <button onclick="invia('Egg Burger 180g', '10.00')">Egg Burger <span class="prezzo">€10,00</span></button>
-        <button onclick="invia('Bacon Burger 180g', '10.50')">Bacon Burger <span class="prezzo">€10,50</span></button>
-        <button onclick="invia('Bacon Cheese 180g', '10.50')">Bacon Cheese <span class="prezzo">€10,50</span></button>
-        <button onclick="invia('Champignon 180g', '10.50')">Champignon <span class="prezzo">€10,50</span></button>
-        <button onclick="invia('King Burger 180g', '12.00')">King Burger <span class="prezzo">€12,00</span></button>
-        <button onclick="invia('BOSS BURGER 180g', '15.00')">BOSS BURGER <span class="prezzo">€15,00</span></button>
+        <button onclick="invia('Cheese Burger 180g', '10.00')"><span class="nome">Cheese</span><span class="info">180g, formaggio, insalata</span><span class="prezzo">€10,00</span></button>
+        <button onclick="invia('Bacon Burger 180g', '10.00')"><span class="nome">Bacon Burger</span><span class="info">180g, bacon, insalata</span><span class="prezzo">€10,00</span></button>
+        <button onclick="invia('Egg Burger 180g', '10.00')"><span class="nome">Egg Burger</span><span class="info">180g, uovo, insalata</span><span class="prezzo">€10,00</span></button>
+        <button onclick="invia('Champignon Burger 180g', '10.50')"><span class="nome">Champignon</span><span class="info">180g, funghi, formaggio</span><span class="prezzo">€10,50</span></button>
+        <button onclick="invia('Bacon Cheese 180g', '10.50')"><span class="nome">Bacon Cheese</span><span class="info">180g, bacon, formaggio</span><span class="prezzo">€10,50</span></button>
+        <button onclick="invia('King Burger 180g', '12.00')"><span class="nome">King Burger</span><span class="info">180g, uova, formaggio, bacon</span><span class="prezzo">€12,00</span></button>
+        <button onclick="invia('Boss Burger 180g', '16.00')" style="grid-column: span 2; min-height: 100px;"><span class="nome">Boss Burger</span><span class="info">Doppio 180g, bacon, uova, funghi</span><span class="prezzo">€16,00</span></button>
     </div>
 
-    <div class="categoria">🍽️ HAMBURGER IMPIATTATI</div>
-    <div style="font-size: 11px; color: #666; margin-top:5px;">(Serviti con contorno a scelta)</div>
+    <div class="categoria">🍗 Chicken Burgers</div>
     <div class="grid">
-        <button onclick="invia('Piatto Hamburger 110g', '10.00')">Piatto Hamb. 110g <span class="prezzo">€10,00</span></button>
-        <button onclick="invia('Piatto Hamburger 180g', '12.00')">Piatto Hamb. 180g <span class="prezzo">€12,00</span></button>
-        <button onclick="invia('Piatto Cotoletta Pollo', '10.00')">Piatto Cotoletta <span class="prezzo">€10,00</span></button>
+        <button onclick="invia('Basic Chicken Burger', '7.00')"><span class="nome">Basic Chicken</span><span class="info">Cotoletta, salse + Patatine</span><span class="prezzo">€7,00</span></button>
+        <button onclick="invia('Luna Chicken Burger', '7.50')"><span class="nome">Luna Chicken</span><span class="info">Cotoletta, insalata, pomodoro + Patatine</span><span class="prezzo">€7,50</span></button>
+        <button onclick="invia('Cheese Chicken Burger', '8.00')"><span class="nome">Cheese Chicken</span><span class="info">Cotoletta, formaggio, insalata + Patatine</span><span class="prezzo">€8,00</span></button>
+        <button onclick="invia('Bacon Cheese Chicken', '9.50')"><span class="nome">Bacon Cheese</span><span class="info">Cotoletta, bacon, formaggio + Patatine</span><span class="prezzo">€9,50</span></button>
     </div>
 
-    <div class="categoria">🍗 CHICKENBURGERS (Pollo)</div>
+    <div class="categoria">🌯 Specialità Kebab</div>
     <div class="grid">
-        <button onclick="invia('Basic Chicken', '7.00')">Basic Chicken <span class="prezzo">€7,00</span></button>
-        <button onclick="invia('Luna Chicken', '7.50')">Luna Chicken <span class="prezzo">€7,50</span></button>
-        <button onclick="invia('Cheese Chicken', '8.00')">Cheese Chicken <span class="prezzo">€8,00</span></button>
-        <button onclick="invia('Bacon Cheese Chicken', '9.50')">Bacon Cheese <span class="prezzo">€9,50</span></button>
+        <button onclick="invia('Kebab Classico', '7.00')"><span class="nome">Classico</span><span class="info">Pollo, insalata, cipolla, piccante, yogurt</span><span class="prezzo">€7,00</span></button>
+        <button onclick="invia('Kebab Solo Carne', '8.00')"><span class="nome">Solo Carne</span><span class="info">Solo carne di pollo</span><span class="prezzo">€8,00</span></button>
+        <button onclick="invia('Kebab Doppia Carne', '9.50')"><span class="nome">Doppia Carne</span><span class="info">Doppia carne, insalata, cipolla, salse</span><span class="prezzo">€9,50</span></button>
+        <button onclick="invia('Chips Kebab', '8.00')"><span class="nome">Chips Kebab</span><span class="info">Carne, patatine, insalata, cipolla, salse</span><span class="prezzo">€8,00</span></button>
+        <button onclick="invia('Bacon Kebab', '8.00')"><span class="nome">Bacon Kebab</span><span class="info">Carne, bacon, insalata, cipolla, salse</span><span class="prezzo">€8,00</span></button>
+        <button onclick="invia('Chips Bacon Kebab', '9.00')"><span class="nome">Chips Bacon Kebab</span><span class="info">Carne, patatine, bacon, insalata, salse</span><span class="prezzo">€9,00</span></button>
+        <button onclick="invia('Kebab Burger', '4.50')"><span class="nome">Kebab Burger</span><span class="info">Pane sesamo, pollo, maionese, ketchup</span><span class="prezzo">€4,50</span></button>
+        <button onclick="invia('Luna Kebab Burger', '5.00')"><span class="nome">Luna Kebab Burger</span><span class="info">Insalata, pomodoro, salse</span><span class="prezzo">€5,00</span></button>
+        <button onclick="invia('Cheese Kebab Burger', '5.50')"><span class="nome">Cheese Kebab</span><span class="info">Formaggio, insalata, pomodoro, salse</span><span class="prezzo">€5,50</span></button>
+        <button onclick="invia('Bacon Cheese Kebab', '6.50')"><span class="nome">Bacon Cheese Kebab</span><span class="info">Bacon, formaggio, insalata, pomodoro</span><span class="prezzo">€6,50</span></button>
+    </div>
+
+    <div class="categoria">🍽️ Hamburger Impiattati</div>
+    <div class="grid">
+        <button onclick="invia('Piatto Hamburger 110g', '10.00')"><span class="nome">Piatto 110g</span><span class="info">Hamburger al piatto con contorno</span><span class="prezzo">€10,00</span></button>
+        <button onclick="invia('Piatto Hamburger 180g', '12.00')"><span class="nome">Piatto 180g</span><span class="info">Hamburger 180g al piatto con contorno</span><span class="prezzo">€12,00</span></button>
+        <button onclick="invia('Piatto Cotoletta Pollo', '10.00')" style="grid-column: span 2; min-height: 100px;"><span class="nome">Piatto Cotoletta Pollo</span><span class="info">Cotoletta al piatto con contorno</span><span class="prezzo">€10,00</span></button>
     </div>
 
     <script>
-        const firebaseConfig = {
-          apiKey: "AIzaSyBn-6d7nBhPUMmoCsMLdG08pTpplZQb1a8",
-          authDomain: "ordini-qr.firebaseapp.com",
-          databaseURL: "https://ordini-qr-default-rtdb.firebaseio.com",
-          projectId: "ordini-qr",
-          appId: "1:995767840230:web:1b53584bf29b6e2578fa27"
-        };
-        firebase.initializeApp(firebaseConfig);
-        const database = firebase.database();
-
         function invia(prodotto, prezzo) {
-            database.ref('ordini').push({
-                prodotto: prodotto,
-                prezzo: prezzo,
-                tavolo: "Tavolo 1",
-                orario: new Date().toLocaleTimeString()
-            }).then(() => {
-                alert("Inviato: " + prodotto + " (€" + prezzo + ")");
-            });
+            let ordini = JSON.parse(localStorage.getItem('ordini_primo_amore')) || [];
+            ordini.push({ nome: prodotto, prezzo: prezzo, ora: new Date().toLocaleTimeString() });
+            localStorage.setItem('ordini_primo_amore', JSON.stringify(ordini));
+            alert("✅ " + prodotto + " inviato!");
         }
     </script>
 </body>
